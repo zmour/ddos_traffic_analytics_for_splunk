@@ -1,0 +1,402 @@
+<dashboard version="2" theme="dark">
+    <label>Guide</label>
+    <description>An attack is a target that does not look like itself.</description>
+    <definition><![CDATA[
+{
+  "title": "Guide",
+  "description": "An attack is a target that does not look like itself.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/reflection_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/reflection",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/traffic_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/traffic",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/guide_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/icons/app_book.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Guide\nAn attack is a target that does not look like itself.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_10": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/docs/dataflow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_11": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_12": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### Start\n1. Install the **Splunk Common Information Model** and check that your firewalls or your NetFlow fill the data model **Network Traffic**. The page **Sources** shows it.\n2. Accelerate this data model, then write `summariesonly=true` in the macro **dt_summaries**.\n3. Look at your peaks for a week, then set the macros **dt_min_flows**, **dt_min_bytes** and **dt_times**.\n4. Turn on the alerts.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_13": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_14": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### How an attack is found\nThe traffic of a target in 10 minutes is divided by its own average for the period. At 5 times or more, and above a floor, it is an attack.\n- **Distributed**: at least 50 sources, 3 times more than usual.\n- **Tiny connections**: 3 packets or fewer for each: a sign of a SYN flood.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_16": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### Any source\nCisco, Palo Alto, Fortinet, AWS VPC Flow Logs, NetFlow through Splunk Stream: if the add-on fills the data model, the app works.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_17": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_18": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### Limits\nThe app sees and warns, it blocks nothing. A sale or a backup also makes a peak: look at the form and at the sources. The mapping of the add-on decides which fields exist.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    }
+  },
+  "dataSources": {},
+  "inputs": {},
+  "defaults": {
+    "tokens": {
+      "default": {}
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1154,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 146,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 297,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 423,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 549,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 470
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 178,
+          "w": 1368,
+          "h": 446
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 650,
+          "w": 695,
+          "h": 230
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 656,
+          "w": 665,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 650,
+          "w": 695,
+          "h": 230
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 741,
+          "y": 656,
+          "w": 665,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 892,
+          "w": 695,
+          "h": 230
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 898,
+          "w": 665,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 892,
+          "w": 695,
+          "h": 230
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 741,
+          "y": 898,
+          "w": 665,
+          "h": 220
+        }
+      }
+    ],
+    "globalInputs": []
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

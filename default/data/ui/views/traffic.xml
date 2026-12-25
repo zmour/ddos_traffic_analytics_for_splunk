@@ -1,0 +1,450 @@
+<dashboard version="2" theme="dark">
+    <label>Traffic</label>
+    <description>Who talks the most, to whom, with what.</description>
+    <definition><![CDATA[
+{
+  "title": "Traffic",
+  "description": "Who talks the most, to whom, with what.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/reflection_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/reflection",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/traffic_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/traffic",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/ddos_traffic_analytics_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/ddos_traffic_analytics_for_splunk/icons/app_flow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Traffic\nWho talks the most, to whom, with what.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColors": [
+          "#B4233C",
+          "#F8BE34",
+          "#7AA2FF",
+          "#F1813F",
+          "#2DD4BF",
+          "#C084FC",
+          "#94A3B8",
+          "#F472B6"
+        ]
+      },
+      "dataSources": {
+        "primary": "s1"
+      },
+      "title": "Volume by application (GB)"
+    },
+    "viz_10": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "labelDisplay": "valuesAndPercentage",
+        "showDonutHole": true,
+        "seriesColors": [
+          "#B4233C",
+          "#F8BE34",
+          "#7AA2FF",
+          "#F1813F",
+          "#2DD4BF",
+          "#C084FC",
+          "#94A3B8",
+          "#F472B6"
+        ]
+      },
+      "dataSources": {
+        "primary": "s2"
+      },
+      "title": "Decisions"
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Source": {
+            "width": 180
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s3"
+      },
+      "title": "Sources",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_12": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Target": {
+            "width": 180
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s4"
+      },
+      "title": "Targets",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "| tstats `dt_summaries` count as flows sum(All_Traffic.bytes) as bytes from datamodel=Network_Traffic.All_Traffic by _time All_Traffic.app All_Traffic.action span=1h\n| rename All_Traffic.app AS app All_Traffic.action AS action",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s1": {
+      "type": "ds.chain",
+      "name": "s1",
+      "options": {
+        "extend": "base",
+        "query": "| eval gb=bytes/1000000000\n| timechart span=1h sum(gb) as gb by app"
+      }
+    },
+    "s2": {
+      "type": "ds.chain",
+      "name": "s2",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(flows) as connections by action\n| table action connections"
+      }
+    },
+    "s3": {
+      "type": "ds.search",
+      "name": "s3",
+      "options": {
+        "query": "| tstats `dt_summaries` count as flows sum(All_Traffic.bytes) as bytes dc(All_Traffic.dest) as targets from datamodel=Network_Traffic.All_Traffic by All_Traffic.src\n| rename All_Traffic.src AS src\n| sort 100 - bytes, - flows\n| eval gb=round(bytes/1000000000,2)\n| table src targets flows gb\n| rename src AS \"Source\", targets AS \"Targets\", flows AS \"Connections\", gb AS \"GB\"",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s4": {
+      "type": "ds.search",
+      "name": "s4",
+      "options": {
+        "query": "| tstats `dt_summaries` count as flows sum(All_Traffic.bytes) as bytes dc(All_Traffic.src) as srcs from datamodel=Network_Traffic.All_Traffic by All_Traffic.dest\n| rename All_Traffic.dest AS dest\n| sort 100 - bytes, - flows\n| eval gb=round(bytes/1000000000,2)\n| table dest srcs flows gb\n| rename dest AS \"Target\", srcs AS \"Sources\", flows AS \"Connections\", gb AS \"GB\"",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-24h@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        },
+        "t": {
+          "value": "-24h@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 894,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 146,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 297,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 423,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 549,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 930,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 166,
+          "w": 460,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 480,
+          "w": 690,
+          "h": 380
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 480,
+          "w": 700,
+          "h": 380
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

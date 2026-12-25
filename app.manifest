@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "DDoS and Traffic Analytics for Splunk",
+    "id": {
+      "group": null,
+      "name": "ddos_traffic_analytics_for_splunk",
+      "version": "1.0.0"
+    },
+    "author": [
+      {
+        "name": "Ali Zemour",
+        "email": "ali.zemour@gmail.com",
+        "company": null
+      }
+    ],
+    "releaseDate": null,
+    "description": "Finds DDoS attacks in your firewall and flow data: targets far above their usual traffic, distributed sources, reflection. Works with any source of the CIM data model Network Traffic. 3 alerts.",
+    "classification": {
+      "intendedAudience": "Security, IT Operations",
+      "categories": [
+        "Security, Fraud & Compliance"
+      ],
+      "developmentStatus": "Production/Stable"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "privacyPolicy": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "releaseNotes": {
+      "name": "README",
+      "text": "README.txt",
+      "uri": null
+    }
+  },
+  "dependencies": null,
+  "tasks": null,
+  "inputGroups": null,
+  "incompatibleApps": null,
+  "platformRequirements": null,
+  "supportedDeployments": [
+    "_standalone",
+    "_distributed",
+    "_search_head_clustering"
+  ],
+  "targetWorkloads": [
+    "_search_heads"
+  ]
+}

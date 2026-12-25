@@ -1,0 +1,17 @@
+src_port,service
+17,QOTD
+19,Chargen
+53,DNS
+69,TFTP
+111,Portmap
+123,NTP
+137,NetBIOS
+161,SNMP
+389,CLDAP
+427,SLP
+520,RIP
+1900,SSDP
+3283,Apple Remote Desktop
+3702,WS-Discovery
+5353,mDNS
+11211,Memcached
