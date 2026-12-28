@@ -31,3 +31,17 @@ three.js (MIT), see LICENSES/three.txt
 ## License
 
 Apache-2.0. Bundled libraries keep their own license.
+
+## Screenshots
+
+The values are samples.
+
+![Overview](.github/screenshots/1_overview.png)
+
+![Reflection](.github/screenshots/2_reflection.png)
+
+![Sources](.github/screenshots/3_sources.png)
+
+![Traffic](.github/screenshots/4_traffic.png)
+
+![Guide](.github/screenshots/5_guide.png)
